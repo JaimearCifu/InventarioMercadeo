@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Mercadeo | FORSA</title>
+    <!-- Importando fuentes corporativas FORSA -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="forsa-header">
+        <div class="logo-container">
+            <!-- Logo en versión blanco sobre fondo oscuro -->
+            <img src="LOGOFORSABLANCO.png" alt="Logo FORSA" class="logo">
+        </div>
+        <h1>Control de Inventario - Mercadeo</h1>
+    </header>
+
+    <main class="dashboard">
+        <!-- Visualización de Stock -->
+        <section class="panel panel-full">
+            <h2><span class="diagonal-accent"></span> Estado del Almacén</h2>
+            <div class="table-container">
+                <table id="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Material / Combo</th>
+                            <th>Tipo</th>
+                            <th>Stock Actual</th>
+                            <th>Stock Mínimo</th>
+                            <th>Estado</th>
+                            <th>Costo Unit.</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-body">
+                        <!-- El JS llenará esto -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="panel-grid">
+            <!-- Formulario de Entrada (Nuevas Órdenes) -->
+            <section class="panel">
+                <h2>Ingreso de Material</h2>
+                <form id="form-in">
+                    <div class="form-group">
+                        <label for="in-item">Material:</label>
+                        <select id="in-item" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="in-qty">Cantidad Recibida:</label>
+                        <input type="number" id="in-qty" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar Ingreso</button>
+                </form>
+            </section>
+
+            <!-- Formulario de Salida (Despachos) -->
+            <section class="panel">
+                <h2>Despacho de Mercadeo</h2>
+                <form id="form-out">
+                    <div class="form-group">
+                        <label for="out-item">Material o Kit (Combo):</label>
+                        <select id="out-item" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="out-qty">Cantidad a Enviar:</label>
+                        <input type="number" id="out-qty" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="out-rep">Comercial (Responsable):</label>
+                        <input type="text" id="out-rep" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="out-country">País Destino:</label>
+                        <input type="text" id="out-country" required placeholder="Ej. Colombia">
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Despachar Pedido</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Rastreo de envíos -->
+        <section class="panel panel-full mt-2">
+            <h2>Historial de Despachos</h2>
+            <div class="table-container">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Item Enviado</th>
+                            <th>Cantidad</th>
+                            <th>Comercial</th>
+                            <th>País</th>
+                            <th>Costo Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <!-- El JS llenará esto -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
